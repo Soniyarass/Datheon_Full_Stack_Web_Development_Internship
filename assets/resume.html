@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>R. Soniya — Student Resume</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.55;
+      padding: 32px 16px;
+    }
+    .toolbar {
+      max-width: 820px;
+      margin: 0 auto 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1, #ec4899);
+      color: #ffffff;
+      border: none;
+    }
+    .page {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 44px 48px;
+      border-radius: 16px;
+      box-shadow: 0 18px 40px -20px rgba(15, 23, 42, 0.25);
+    }
+    header {
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    h1 { font-size: 2rem; letter-spacing: -0.02em; }
+    .role { color: #4f46e5; font-weight: 600; font-size: 1.05rem; margin-top: 2px; }
+    .meta { color: #475569; font-size: 0.9rem; margin-top: 8px; }
+    section { margin-bottom: 22px; }
+    h2 {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #4f46e5;
+      margin-bottom: 10px;
+    }
+    .item { margin-bottom: 14px; }
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-weight: 700;
+    }
+    .item-sub { color: #64748b; font-size: 0.9rem; font-weight: 500; }
+    ul { padding-left: 18px; margin-top: 6px; color: #334155; font-size: 0.94rem; }
+    li { margin-bottom: 4px; }
+    .skills-list { color: #334155; font-size: 0.95rem; }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .toolbar { display: none; }
+      .page { box-shadow: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a href="../index.html" class="btn">&larr; Back to Portfolio</a>
+    <button type="button" class="btn btn-primary" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+  <main class="page">
+    <header>
+      <h1>R. Soniya</h1>
+      <p class="role">AI &amp; Data Science Student (2nd Year) | Aspiring Developer</p>
+      <p class="meta">Vel Tech High Tech &bull; GitHub: <a href="https://github.com/Soniyarass" target="_blank" rel="noopener noreferrer">github.com/Soniyarass</a> &bull; Seeking First Internship</p>
+    </header>
+
+    <section>
+      <h2>Objective</h2>
+      <p>
+        2nd Year Artificial Intelligence and Data Science (AI &amp; DS) student at Vel Tech High Tech,
+        passionate about Artificial Intelligence, Data Science, and Web Development. Interested in building
+        innovative projects, learning new technologies, and contributing through an internship role.
+      </p>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="item">
+        <div class="item-head">
+          <span>Artificial Intelligence and Data Science (AI &amp; DS)</span>
+          <span class="item-sub">2nd Year &bull; Vel Tech High Tech</span>
+        </div>
+        <ul>
+          <li>Relevant Coursework: Artificial Intelligence, Data Science, Data Structures &amp; Algorithms, Database Management Systems.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Technical Skills</h2>
+      <p class="skills-list">
+        <strong>Programming:</strong> Python, JavaScript (ES6+), Data Structures &amp; OOP, Git, GitHub, VS Code<br />
+        <strong>AI &amp; Machine Learning:</strong> NumPy, Pandas, Matplotlib, Scikit-learn (Basics), Jupyter Notebook<br />
+        <strong>Web Development:</strong> HTML5, CSS3, Responsive Design, JavaScript<br />
+        <strong>Database:</strong> SQL, Relational Schema Design &amp; Queries
+      </p>
+    </section>
+
+    <section>
+      <h2>Achievements</h2>
+      <div class="item">
+        <div class="item-head">
+          <span>Smart India Hackathon (SIH) Finalist &ndash; 2026</span>
+          <span class="item-sub">2026</span>
+        </div>
+        <ul>
+          <li>Selected as a finalist in Smart India Hackathon (SIH) 2026.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      <div class="item">
+        <div class="item-head">
+          <span>College Symposium Registration Website</span>
+          <span class="item-sub">Web Development &bull; Completed</span>
+        </div>
+        <ul>
+          <li>A web-based platform developed to help college students register for symposium events easily.</li>
+          <li>Provides a simple and user-friendly registration process for participants.</li>
+          <li>GitHub Repository: <a href="https://github.com/Soniyarass/college-symposium" target="_blank" rel="noopener noreferrer">https://github.com/Soniyarass/college-symposium</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
