@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="weather-container">
+
+        <h1>🌦️ Weather Forecast</h1>
+
+        <div class="search-box">
+            <input type="text" id="cityInput" placeholder="Enter city name">
+            <button id="searchBtn">Search</button>
+        </div>
+
+        <div id="weatherResult">
+
+            <h2 id="cityName">Search Your City</h2>
+            <h1 id="temperature">--°C</h1>
+            <p id="description">Weather details will appear here</p>
+
+            <div class="details">
+                <p>💧 Humidity: <span id="humidity">--</span></p>
+                <p>💨 Wind Speed: <span id="wind">--</span></p>
+                <p>🌡️ Pressure: <span id="pressure">--</span></p>
+            </div>
+
+            <div id="forecast"></div>
+
+        </div>
+
+        <p id="errorMessage"></p>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
