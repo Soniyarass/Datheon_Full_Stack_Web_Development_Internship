@@ -12,6 +12,32 @@ cityInput.addEventListener("keydown", function (event) {
     }
 });
 
+// Automatic Background Based on City Time
+function updateTimeBackground(timezone) {
+    const cityTime = new Date(
+        Date.now() + timezone * 1000
+    );
+
+    const hour = cityTime.getUTCHours();
+
+    document.body.classList.remove(
+        "morning", "afternoon", "evening", "night"
+    );
+
+    if (hour >= 5 && hour < 12) {
+        document.body.classList.add("morning");
+    } 
+    else if (hour >= 12 && hour < 16) {
+        document.body.classList.add("afternoon");
+    } 
+    else if (hour >= 16 && hour < 19) {
+        document.body.classList.add("evening");
+    } 
+    else {
+        document.body.classList.add("night");
+    }
+}
+
 async function getWeather() {
     const city = cityInput.value.trim();
     const error = document.getElementById("errorMessage");
@@ -23,6 +49,7 @@ async function getWeather() {
     }
 
     error.textContent = "Loading weather...";
+    forecastDiv.innerHTML = "";
     searchBtn.disabled = true;
 
     try {
@@ -35,38 +62,39 @@ async function getWeather() {
             throw new Error(data.message || "Weather not found!");
         }
 
-        // City Name
         document.getElementById("cityName").textContent = data.name;
 
-        // Temperature
         document.getElementById("temperature").textContent =
             `${Math.round(data.main.temp)}°C`;
 
-        // Weather Condition
+        // Update background using city's local time
+        updateTimeBackground(data.timezone);
+
         const condition = data.weather[0].main;
         const description = data.weather[0].description;
 
-        // Change Background
         document.body.classList.remove(
             "sunny", "cloudy", "rainy", "misty"
         );
 
         if (condition === "Clear") {
             document.body.classList.add("sunny");
-        } else if (
+        } 
+        else if (
             ["Rain", "Drizzle", "Thunderstorm"].includes(condition)
         ) {
             document.body.classList.add("rainy");
-        } else if (
-            ["Mist", "Fog", "Haze", "Smoke", "Dust", "Sand", "Ash", "Squall", "Tornado"]
-                .includes(condition)
+        } 
+        else if (
+            ["Mist", "Fog", "Haze", "Smoke", "Dust",
+             "Sand", "Ash", "Squall", "Tornado"].includes(condition)
         ) {
             document.body.classList.add("misty");
-        } else {
+        } 
+        else {
             document.body.classList.add("cloudy");
         }
 
-        // Weather Icons
         const icons = {
             Clear: "☀️",
             Clouds: "☁️",
@@ -85,7 +113,6 @@ async function getWeather() {
         document.getElementById("description").textContent =
             `${icons[condition] || "🌤️"} ${description}`;
 
-        // Weather Details
         document.getElementById("humidity").textContent =
             `${data.main.humidity}%`;
 
@@ -95,7 +122,6 @@ async function getWeather() {
         document.getElementById("pressure").textContent =
             `${data.main.pressure} hPa`;
 
-        // Forecast
         await getForecast(city);
 
         error.textContent = "";
@@ -107,8 +133,8 @@ async function getWeather() {
     }
 }
 
-
 // 5-Day Weather Forecast
+
 async function getForecast(city) {
     const forecastDiv = document.getElementById("forecast");
 
@@ -129,30 +155,43 @@ async function getForecast(city) {
         data.list.forEach(item => {
             const date = item.dt_txt.split(" ")[0];
 
-            if (!dailyData[date] ||
-                Math.abs(new Date(item.dt_txt).getHours() - 12) <
-                Math.abs(new Date(dailyData[date].dt_txt).getHours() - 12)) {
+            const hour = new Date(
+                item.dt_txt.replace(" ", "T") + "Z"
+            ).getUTCHours();
+
+            if (
+                !dailyData[date] ||
+                Math.abs(hour - 12) <
+                Math.abs(
+                    new Date(
+                        dailyData[date].dt_txt.replace(" ", "T") + "Z"
+                    ).getUTCHours() - 12
+                )
+            ) {
                 dailyData[date] = item;
             }
         });
 
+        const forecastIcons = {
+            Clear: "☀️",
+            Clouds: "☁️",
+            Rain: "🌧️",
+            Drizzle: "🌦️",
+            Thunderstorm: "⛈️",
+            Snow: "❄️",
+            Mist: "🌫️",
+            Fog: "🌫️",
+            Haze: "🌫️"
+        };
+
         Object.values(dailyData).slice(0, 5).forEach(item => {
+
             const date = new Date(item.dt_txt + " UTC");
 
             const day = date.toLocaleDateString("en-US", {
                 weekday: "short",
                 timeZone: "UTC"
             });
-
-            const icon = {
-                Clear: "☀️",
-                Clouds: "☁️",
-                Rain: "🌧️",
-                Drizzle: "🌦️",
-                Thunderstorm: "⛈️",
-                Snow: "❄️",
-                Mist: "🌫️"
-            };
 
             const card = document.createElement("div");
             card.className = "forecast-card";
@@ -165,8 +204,10 @@ async function getForecast(city) {
                 `${Math.round(item.main.temp)}°C`;
 
             const description = document.createElement("p");
+            const condition = item.weather[0].main;
+
             description.textContent =
-                `${icon[item.weather[0].main] || "🌤️"} ${item.weather[0].description}`;
+                `${forecastIcons[condition] || "🌤️"} ${item.weather[0].description}`;
 
             card.append(heading, temperature, description);
             forecastDiv.appendChild(card);
@@ -174,8 +215,11 @@ async function getForecast(city) {
 
     } catch (err) {
         forecastDiv.innerHTML = "<h2>5-Day Forecast</h2>";
+
         const message = document.createElement("p");
         message.textContent = "Forecast unavailable: " + err.message;
+
         forecastDiv.appendChild(message);
     }
 }
+
