@@ -7,7 +7,7 @@ document.getElementById("signupForm").addEventListener("submit", async function 
     const password = document.getElementById("password").value;
 
     try {
-        const response = await fetch("http://127.0.0.1:8000/signup", {
+        const response = await fetch("https://taskflow-backend-as1g.onrender.com/signup", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
